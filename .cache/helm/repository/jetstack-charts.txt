@@ -1,0 +1,12 @@
+trust-manager
+cert-manager
+cert-manager-trust
+finops-policies
+version-checker
+cert-manager-approver-policy
+cert-manager-csi-driver
+cert-manager-csi-driver-spiffe
+cert-manager-google-cas-issuer
+cert-manager-istio-csr
+finops-dashboards
+finops-stack

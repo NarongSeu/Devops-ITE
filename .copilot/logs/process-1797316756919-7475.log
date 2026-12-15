@@ -1,0 +1,9 @@
+2026-12-15T06:39:16.950Z [INFO] Native runtime logging initialized
+2026-12-15T06:39:17.056Z [WARNING] [rust:standalone_host::standalone::transport] Unable to locate runtime-bundled skills beside the native runtime
+2026-12-15T06:39:45.932Z [INFO] [rust:rt_primitives::process_spawn::launch] Process launched {"program":"gsettings","pid":7624}
+2026-12-15T06:39:46.289Z [INFO] [rust:rt_managed_settings_ingest] [managedSettings] device MDM: no policy present on this device
+2026-12-15T06:39:46.289Z [INFO] [rust:rt_managed_settings_ingest] [managedSettings] server policy: none for this account (404: no configured policy) from https://github.com
+2026-12-15T06:39:46.290Z [INFO] [rust:rt_managed_settings_ingest] [managedSettings] effective policy resolved: source=none, bypassDisabled=false, serverFetchFailed=false, policyHelperConfigured=false, policyHelperAuthority=none, deviceLoadFailed=false, policyHelperFailed=false, policyHelperFailClosed=false, policyHelperContributedSandbox=false, policyHelperDiagnostics=0
+2026-12-15T06:39:47.622Z [INFO] [rust:rt_managed_settings_ingest] [managedSettings] device MDM: no policy present on this device
+2026-12-15T06:39:47.622Z [INFO] [rust:rt_managed_settings_ingest] [managedSettings] confirmed no policy served from fresh cache (age 1341ms) from https://github.com
+2026-12-15T06:39:47.622Z [INFO] [rust:rt_managed_settings_ingest] [managedSettings] effective policy resolved: source=none, bypassDisabled=false, serverFetchFailed=false, policyHelperConfigured=false, policyHelperAuthority=none, deviceLoadFailed=false, policyHelperFailed=false, policyHelperFailClosed=false, policyHelperContributedSandbox=false, policyHelperDiagnostics=0

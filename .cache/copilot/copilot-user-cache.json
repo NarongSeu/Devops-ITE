@@ -1,0 +1,86 @@
+// Disposable cache for Copilot user responses, safe to delete. Managed automatically.
+// User settings belong in settings.json.
+{
+  "copilotUserCache": {
+    "v1:375d2940d66cf6833b716989534f5bd316acf738cbc0354bb2ffd01305d1748f": {
+      "schemaVersion": 1,
+      "generation": "16cc2763-8713-4dfe-b736-227c2b206aee",
+      "retrievedAt": "2026-12-15T06:39:46.411Z",
+      "response": {
+        "login": "NarongSeu",
+        "access_type_sku": "free_limited_copilot",
+        "analytics_tracking_id": "cf8c1ca6f7a5931b60c60805bf190116",
+        "assigned_date": "2026-11-19T16:46:08+07:00",
+        "can_signup_for_limited": false,
+        "chat_enabled": true,
+        "copilot_plan": "individual",
+        "copilotignore_enabled": false,
+        "endpoints": {
+          "api": "https://api.individual.githubcopilot.com",
+          "origin-tracker": "https://origin-tracker.individual.githubcopilot.com",
+          "proxy": "https://proxy.individual.githubcopilot.com",
+          "telemetry": "https://telemetry.individual.githubcopilot.com",
+          "exp": "https://exp.individual.githubcopilot.com"
+        },
+        "organization_login_list": [],
+        "organization_list": [],
+        "enterprise_list": [],
+        "is_mcp_enabled": true,
+        "quota_reset_date": "2027-01-01",
+        "quota_snapshots": {
+          "chat": {
+            "entitlement": 200,
+            "overage_count": 0,
+            "overage_permitted": false,
+            "percent_remaining": 100,
+            "quota_id": "chat",
+            "quota_remaining": 200,
+            "remaining": 200,
+            "unlimited": false,
+            "timestamp_utc": "2026-12-14T22:39:46.252-08:00",
+            "has_quota": true,
+            "quota_reset_at": 0,
+            "token_based_billing": true
+          },
+          "completions": {
+            "entitlement": 2000,
+            "overage_count": 0,
+            "overage_permitted": false,
+            "percent_remaining": 97.7,
+            "quota_id": "completions",
+            "quota_remaining": 1954,
+            "remaining": 1954,
+            "unlimited": false,
+            "timestamp_utc": "2026-12-14T22:39:46.252-08:00",
+            "has_quota": true,
+            "quota_reset_at": 0,
+            "token_based_billing": true
+          },
+          "premium_interactions": {
+            "entitlement": 0,
+            "overage_count": 0,
+            "overage_permitted": false,
+            "percent_remaining": 0,
+            "quota_id": "premium_interactions",
+            "quota_remaining": 0,
+            "remaining": 0,
+            "unlimited": false,
+            "timestamp_utc": "2026-12-14T22:39:46.252-08:00",
+            "has_quota": false,
+            "quota_reset_at": 0,
+            "token_based_billing": true
+          }
+        },
+        "restricted_telemetry": true,
+        "enterprise_usage_telemetry": false,
+        "is_staff": false,
+        "te": true,
+        "token_based_billing": true,
+        "can_upgrade_plan": true,
+        "quota_reset_date_utc": "2027-01-01T00:00:00.000Z",
+        "cloud_session_storage_enabled": false,
+        "cli_remote_control_enabled": true
+      }
+    }
+  }
+}

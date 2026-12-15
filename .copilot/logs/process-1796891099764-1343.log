@@ -1,0 +1,2 @@
+2026-12-10T08:24:59.790Z [INFO] Native runtime logging initialized
+2026-12-10T08:24:59.892Z [WARNING] [rust:standalone_host::standalone::transport] Unable to locate runtime-bundled skills beside the native runtime
