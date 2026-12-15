@@ -9,13 +9,16 @@ node_modules/
 dist/
 build/
 
+# VS Code
+.vscode-server/
+.vscode/
+
+# Fish
+.fish_history
+
 # Logs
 *.log
 
 # Environment
 .env
 .env.*
-
-# IDE
-.vscode/
-.idea/
