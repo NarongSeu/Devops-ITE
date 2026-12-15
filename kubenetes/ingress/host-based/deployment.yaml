@@ -1,0 +1,20 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: host-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: host-app
+  template:
+    metadata:
+      labels:
+        app: host-app
+    spec:
+      containers:
+        - name: host-app
+          image: traefik/whoami:v1.11.0
+          ports:
+            - containerPort: 80

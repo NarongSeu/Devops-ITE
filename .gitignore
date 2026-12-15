@@ -1,24 +1,18 @@
-# Terraform
-.terraform/
-*.tfstate
-*.tfstate.*
-crash.log
+# VS Code Server
+.vscode-server/
 
-# Node.js
+# Dependencies
 node_modules/
+
+# Build files
 dist/
 build/
 
-# VS Code
-.vscode-server/
-.vscode/
+# Terraform
+.terraform/
 
-# Fish
-.fish_history
+# Environment files
+.env
 
 # Logs
 *.log
-
-# Environment
-.env
-.env.*
