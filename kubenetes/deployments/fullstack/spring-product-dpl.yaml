@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: spring-product
+spec:
+  replicas: 1
+  strategy: { type: Recreate }
+  selector:
+    matchLabels: { app: spring-product }
+  template:
+    metadata:
+      labels: { app: spring-product }
+    spec:
+      securityContext:
+        fsGroup: 1000
+      containers:
+        - name: spring-product
+          image: your-dockerhub-user/spring-product:latest   # <-- replace
+          ports: [{ containerPort: 8080 }]
+          env:
+            - name: SPRING_DATASOURCE_URL
+              value: jdbc:postgresql://postgres-0.postgres-headless:5432/productdb
+            - name: SPRING_DATASOURCE_USERNAME
+              valueFrom:
+                secretKeyRef: { name: postgres-secret, key: POSTGRES_USER }
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: postgres-secret, key: POSTGRES_PASSWORD }
+            - { name: APP_UPLOAD_DIR, value: /app/uploads }
+          volumeMounts:
+            - { name: uploads, mountPath: /app/uploads }
+          readinessProbe:
+            httpGet: { path: /actuator/health, port: 8080 }
+            initialDelaySeconds: 20
+            periodSeconds: 10
+      volumes:
+        - name: uploads
+          persistentVolumeClaim: { claimName: spring-uploads-pvc }

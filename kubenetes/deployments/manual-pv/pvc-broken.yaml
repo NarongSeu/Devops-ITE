@@ -1,0 +1,11 @@
+# Debug practice: this PVC never binds. Use `kubectl describe pvc broken-pvc`
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: broken-pvc
+spec:
+  accessModes: [ReadWriteMany]
+  storageClassName: manual
+  resources:
+    requests:
+      storage: 100Gi

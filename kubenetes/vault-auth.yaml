@@ -1,0 +1,33 @@
+apiVersion: secrets.hashicorp.com/v1beta1
+kind: VaultAuth
+metadata:
+  name: spring-app-auth
+  namespace: spring-app
+spec:
+  method: kubernetes
+  mount: kubernetes
+  kubernetes:
+    role: spring-app
+    serviceAccount: spring-app-sa
+    audiences:
+      - vault
+
+
+# updated version with the connections 
+# you should delete the old one for the new one to work
+apiVersion: secrets.hashicorp.com/v1beta1
+kind: VaultAuth
+metadata:
+  name: spring-app-auth
+  namespace: spring-app
+spec:
+  vaultConnectionRef: vault-connection
+
+  method: kubernetes
+  mount: kubernetes
+
+  kubernetes:
+    role: spring-app
+    serviceAccount: spring-app-sa
+    audiences:
+      - vault

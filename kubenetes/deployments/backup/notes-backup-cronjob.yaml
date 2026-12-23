@@ -1,0 +1,24 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: notes-backup
+spec:
+  schedule: "*/2 * * * *"
+  successfulJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: backup
+              image: busybox
+              command: ["sh","-c","cp /data/notes.json /backup/notes-$(date +%s).json"]
+              volumeMounts:
+                - { name: data,   mountPath: /data, readOnly: true }
+                - { name: backup, mountPath: /backup }
+          volumes:
+            - name: data
+              persistentVolumeClaim: { claimName: notes-pvc }
+            - name: backup
+              persistentVolumeClaim: { claimName: backup-pvc }

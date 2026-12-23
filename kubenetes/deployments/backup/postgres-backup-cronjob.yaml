@@ -1,0 +1,24 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: postgres-backup
+spec:
+  schedule: "0 2 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: pgdump
+              image: postgres:16-alpine
+              envFrom:
+                - secretRef: { name: postgres-secret }
+              env:
+                - { name: PGPASSWORD, valueFrom: { secretKeyRef: { name: postgres-secret, key: POSTGRES_PASSWORD } } }
+              command: ["sh","-c","pg_dump -h postgres-0.postgres-headless -U $POSTGRES_USER $POSTGRES_DB > /backup/db-$(date +%F).sql"]
+              volumeMounts:
+                - { name: backup, mountPath: /backup }
+          volumes:
+            - name: backup
+              persistentVolumeClaim: { claimName: backup-pvc }

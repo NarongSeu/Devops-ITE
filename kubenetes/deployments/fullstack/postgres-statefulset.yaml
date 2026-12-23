@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: postgres
+spec:
+  serviceName: postgres-headless
+  replicas: 1
+  selector:
+    matchLabels: { app: postgres }
+  template:
+    metadata:
+      labels: { app: postgres }
+    spec:
+      securityContext:
+        runAsUser: 70
+        runAsGroup: 70
+      containers:
+        - name: postgres
+          image: postgres:15-alpine
+          command: ["sh","-c"]
+          args:
+            - |
+              set -e
+              if [ ! -s "$PGDATA/PG_VERSION" ]; then
+                echo "$POSTGRES_PASSWORD" > /tmp/pw
+                initdb -D "$PGDATA" -U "$POSTGRES_USER" --pwfile=/tmp/pw \
+                  --auth-local=trust --auth-host=scram-sha-256
+                rm -f /tmp/pw
+                echo "host all all all scram-sha-256" >> "$PGDATA/pg_hba.conf"
+                echo "CREATE DATABASE \"$POSTGRES_DB\";" | postgres --single -D "$PGDATA" postgres
+              fi
+              chmod 700 "$PGDATA"
+              rm -f "$PGDATA/postmaster.pid"
+              exec postgres -D "$PGDATA" -c listen_addresses='*'
+          ports: [{ containerPort: 5432 }]
+          envFrom:
+            - secretRef: { name: postgres-secret }
+          env:
+            - { name: PGDATA, value: /var/lib/postgresql/data/pgdata }
+          volumeMounts:
+            - { name: pgdata, mountPath: /var/lib/postgresql/data }
+          readinessProbe:
+            exec:
+              command: ["sh","-c","pg_isready -U $POSTGRES_USER -d $POSTGRES_DB"]
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            timeoutSeconds: 5
+            failureThreshold: 12
+  volumeClaimTemplates:
+    - metadata:
+        name: pgdata
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources:
+          requests:
+            storage: 2Gi

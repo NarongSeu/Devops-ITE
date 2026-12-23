@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notes
+spec:
+  replicas: 1
+  strategy: { type: Recreate }
+  selector:
+    matchLabels: { app: notes }
+  template:
+    metadata:
+      labels: { app: notes }
+    spec:
+      containers:
+        - name: notes
+          image: node:20-alpine
+          command: ["node","/app/server.js"]
+          ports: [{ containerPort: 3000 }]
+          volumeMounts:
+            - { name: data, mountPath: /data }
+            - { name: code, mountPath: /app }
+      volumes:
+        - name: data
+          persistentVolumeClaim: { claimName: notes-pvc }
+        - name: code
+          configMap: { name: notes-code }
